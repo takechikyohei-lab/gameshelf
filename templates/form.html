@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ "ゲームを編集" if game else "ゲームを追加" }}</h2>
+<form method="post" class="edit-form">
+  <label>タイトル（必須）
+    <input type="text" name="title" required value="{{ game.title if game else '' }}">
+  </label>
+  <label>機種
+    <select name="platform">
+      {% for p in platforms %}
+      <option value="{{ p }}" {% if game and game.platform == p %}selected{% endif %}>{{ p }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>ジャンル
+    <select name="genre">
+      {% for gen in genres %}
+      <option value="{{ gen }}" {% if game and game.genre == gen %}selected{% endif %}>{{ gen }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>状態
+    <select name="status">
+      {% for s in statuses %}
+      <option value="{{ s }}" {% if game and game.status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>評価（0〜5）
+    <input type="number" name="rating" min="0" max="5" step="1" value="{{ game.rating if game else 0 }}">
+  </label>
+  <label>プレイ時間（時間）
+    <input type="number" name="play_hours" min="0" step="0.5" value="{{ game.play_hours if game else 0 }}">
+  </label>
+  <label>メモ
+    <textarea name="memo" rows="3">{{ game.memo if game else '' }}</textarea>
+  </label>
+  <button type="submit">{{ "更新する" if game else "追加する" }}</button>
+  <a href="{{ url_for('index') }}">戻る</a>
+</form>
+{% endblock %}
