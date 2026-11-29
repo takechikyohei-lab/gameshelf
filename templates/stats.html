@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>統計</h2>
+<div class="cards">
+  <div class="card"><span class="num">{{ total }}</span><span>登録ゲーム数</span></div>
+  <div class="card"><span class="num">{{ cleared }}</span><span>クリア済み</span></div>
+  <div class="card"><span class="num">{{ clear_rate }}%</span><span>クリア率</span></div>
+  <div class="card"><span class="num">{{ avg_rating }}</span><span>平均評価（★）</span></div>
+  <div class="card"><span class="num">{{ total_hours }}</span><span>総プレイ時間</span></div>
+</div>
+
+<h3>状態別</h3>
+<ul>
+  {% for row in by_status %}
+  <li>{{ row.status }}：{{ row.c }} 件</li>
+  {% endfor %}
+</ul>
+
+<h3>機種別</h3>
+<ul>
+  {% for row in by_platform %}
+  <li>{{ row.platform }}：{{ row.c }} 件</li>
+  {% endfor %}
+</ul>
+{% endblock %}
