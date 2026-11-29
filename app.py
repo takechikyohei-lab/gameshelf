@@ -165,22 +165,35 @@ def delete(game_id):
 @app.route("/stats")
 def stats():
     db = get_db()
-    total = db.execute("SELECT COUNT(*) FROM games").fetchone()[0]
-    by_status = db.execute(
-        "SELECT status, COUNT(*) AS c FROM games GROUP BY status ORDER BY c DESC"
-    ).fetchall()
-    by_platform = db.execute(
-        "SELECT platform, COUNT(*) AS c FROM games GROUP BY platform ORDER BY c DESC"
-    ).fetchall()
-    avg_rating = db.execute(
-        "SELECT AVG(rating) FROM games WHERE rating > 0"
-    ).fetchone()[0] or 0
-    total_hours = db.execute(
-        "SELECT COALESCE(SUM(play_hours), 0) FROM games"
-    ).fetchone()[0]
-    cleared = db.execute(
-        "SELECT COUNT(*) FROM games WHERE status = 'クリア'"
-    ).fetchone()[0]
+    games = db.execute("SELECT * FROM games").fetchall()
+
+    # 集計はSQLではなく、取得したデータをPython側で計算する
+    total = len(games)
+    status_counts = {}
+    platform_counts = {}
+    rating_sum = 0
+    rating_count = 0
+    total_hours = 0.0
+    cleared = 0
+    for game in games:
+        status_counts[game["status"]] = status_counts.get(game["status"], 0) + 1
+        platform_counts[game["platform"]] = platform_counts.get(game["platform"], 0) + 1
+        if game["rating"] > 0:
+            rating_sum += game["rating"]
+            rating_count += 1
+        total_hours += game["play_hours"]
+        if game["status"] == "クリア":
+            cleared += 1
+
+    by_status = [
+        {"status": s, "c": c}
+        for s, c in sorted(status_counts.items(), key=lambda x: -x[1])
+    ]
+    by_platform = [
+        {"platform": p, "c": c}
+        for p, c in sorted(platform_counts.items(), key=lambda x: -x[1])
+    ]
+    avg_rating = rating_sum / rating_count if rating_count else 0
     clear_rate = round(cleared / total * 100, 1) if total else 0
     return render_template(
         "stats.html", total=total, by_status=by_status, by_platform=by_platform,
