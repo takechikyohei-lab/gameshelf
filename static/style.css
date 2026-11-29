@@ -1,0 +1,28 @@
+body { font-family: sans-serif; margin: 0; background: #f4f5fb; color: #222; }
+header { background: #3b2d6b; color: #fff; padding: 12px 20px; display: flex; align-items: center; gap: 24px; }
+header h1 { font-size: 20px; margin: 0; }
+header a { color: #fff; text-decoration: none; }
+header nav a { margin-right: 14px; opacity: .9; }
+header nav a:hover { opacity: 1; text-decoration: underline; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+footer { text-align: center; color: #888; font-size: 12px; padding: 20px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border-bottom: 1px solid #e3e3ee; padding: 8px; text-align: left; vertical-align: top; }
+td.title { font-weight: bold; }
+td.memo { color: #555; max-width: 220px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters input, .filters select { padding: 6px; }
+button { background: #5a48c2; color: #fff; border: none; padding: 7px 14px; border-radius: 4px; cursor: pointer; }
+button.danger { background: #c24848; padding: 4px 10px; }
+.actions { display: flex; gap: 8px; align-items: center; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #ddd; }
+.status-クリア { background: #bfe8bf; }
+.status-プレイ中 { background: #ffe1a8; }
+.status-積みゲー { background: #f3c1c1; }
+.status-プレイ予定 { background: #c1d8f3; }
+.edit-form { display: flex; flex-direction: column; gap: 12px; max-width: 480px; background: #fff; padding: 20px; border-radius: 6px; }
+.edit-form input, .edit-form select, .edit-form textarea { width: 100%; padding: 7px; margin-top: 4px; box-sizing: border-box; }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; }
+.card { background: #fff; border-radius: 6px; padding: 16px 20px; display: flex; flex-direction: column; align-items: center; min-width: 120px; }
+.card .num { font-size: 26px; font-weight: bold; color: #3b2d6b; }
+.count { color: #666; }
