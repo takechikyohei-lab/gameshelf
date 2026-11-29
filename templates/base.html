@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}GameShelf{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1><a href="{{ url_for('index') }}">🎮 GameShelf</a></h1>
+  <nav>
+    <a href="{{ url_for('index') }}">一覧</a>
+    <a href="{{ url_for('add') }}">ゲームを追加</a>
+    <a href="{{ url_for('stats') }}">統計</a>
+  </nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>GameShelf - ゲームコレクション管理アプリ</footer>
+</body>
+</html>
